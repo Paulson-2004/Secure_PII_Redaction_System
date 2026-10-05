@@ -21,13 +21,14 @@
 | **Web Application** | Vercel Edge CDN | [https://privlock-ai.vercel.app](https://privlock-ai.vercel.app) | Responsive Flutter Material 3 Web SPA |
 | **REST API Server** | Render Web Service | [https://secure-pii-redaction-system.onrender.com](https://secure-pii-redaction-system.onrender.com) | Python Flask API + AI Redaction Pipeline |
 | **Health Diagnostic** | Render Web Service | [`/api/health`](https://secure-pii-redaction-system.onrender.com/api/health) | Live system status & AI engine readiness |
+| **Android APK** | GitHub Release | [GitHub Releases (v1.0.0)](https://github.com/Paulson-2004/Secure_PII_Redaction_System/releases/tag/v1.0.0) | Standalone Android client package |
 
 ---
 
 ## ⚡ Key Capabilities
 
 - **Zero-Account Guest Mode**: Instant document evaluation without registration. Guest artifacts use ephemeral session tokens and auto-purge after a 1-hour TTL with zero database persistence.
-- **6-Stage Hybrid AI Pipeline**: Single-pass Tesseract OCR, OpenCV adaptive thresholding, 11 pre-compiled regex detectors with mathematical checksums (Verhoeff $D_5$ for Aadhaar, Luhn for cards), spaCy NER, semantic fusion, and dense vector policy retrieval.
+- **5-Stage Hybrid AI Pipeline**: Conceptual redaction pipeline combining single-pass Tesseract OCR, pattern and contextual PII detection (11 pre-compiled regexes with Verhoeff $D_5$ & Luhn checksums + spaCy NER), semantic hybrid fusion, authoritative regulatory policy decisioning, and secure multi-treatment redaction.
 - **Interactive Manual Redaction Studio**: Interactive canvas supporting custom rectangular zone marking with normalized coordinate resolution (`ImageDisplayGeometry` compensating for letterbox/pillarbox) and native PDF `MediaBox` geometry detection.
 - **3 Processing Modes & 3 Visual Treatments**:
   - *Modes*: Automatic PII Detection, Manual Selection, Automatic + Manual.
@@ -76,6 +77,14 @@ To launch the complete application stack (backend + web client) automatically on
 2. To shut down gracefully: double-click **`scripts/stop_privlock.bat`**.
 
 For manual step-by-step installation on Windows, Linux, macOS, or Android, see [docs/SETUP.md](docs/SETUP.md).
+
+### 📱 Android Application (v1.0.0 Release)
+
+PrivLock is available as a standalone mobile application for Android:
+
+- **Download APK**: Obtain the official release package [`app-release.apk`](https://github.com/Paulson-2004/Secure_PII_Redaction_System/releases/tag/v1.0.0) directly from the [GitHub Releases v1.0.0](https://github.com/Paulson-2004/Secure_PII_Redaction_System/releases/tag/v1.0.0) page.
+- **Direct Sideload**: Install on any Android 8.0+ device (`adb install -r app-release.apk` or tap to install via your device's file manager).
+- **Architecture**: Connects automatically to the cloud REST API, featuring interactive touch redaction zones, native file source selection (storage, gallery, camera), and zero-account guest evaluation.
 
 ---
 
@@ -144,11 +153,25 @@ Secure_PII_Redaction_System/
 
 ## 📸 Screenshots
 
-| Upload & Redaction Studio | Processing & Inspection |
+### Web Application (Flutter Web)
+
+| Full Desktop Workspace | Refined Profile & Engine Status |
 |:---:|:---:|
-| <img width="500" alt="Upload Screen" src="https://github.com/user-attachments/assets/d613abcb-a94e-47c1-abeb-2f767e9400a8" /> | <img width="500" alt="Result Screen" src="https://github.com/user-attachments/assets/f5c2253c-c890-4788-85b3-1f0d750215e9" /> |
-| **Document Comparison** | **Detection Statistics** |
-| <img width="500" alt="Comparison View" src="https://github.com/user-attachments/assets/7c2b93f4-0322-4198-a9d5-cc9714b55cf8" /> | <img width="500" alt="Statistics View" src="https://github.com/user-attachments/assets/1a9debc0-d6f2-4676-8874-d06d155287e5" /> |
+| <img width="500" alt="Web Dashboard Workspace" src="docs/screenshots/web-dashboard.png" /> | <img width="500" alt="Web Dashboard Profile Flyout" src="docs/screenshots/web-dashboard-profile.png" /> |
+| **Sanitized Redaction Preview** | **Regulatory Compliance Mandates & Audit** |
+| <img width="500" alt="Web Processing Result" src="docs/screenshots/web-result.png" /> | <img width="500" alt="Web Result Details & Compliance Mandates" src="docs/screenshots/web-result-details.png" /> |
+| **Zero-Account Guest Evaluation** | **Compliance Audit Trail Ledger** |
+| <img width="500" alt="Web Login & Guest Mode" src="docs/screenshots/web-login.png" /> | <img width="500" alt="Web Compliance Audit Trail" src="docs/screenshots/web-audit-trail.png" /> |
+
+### Android Application (Android APK)
+
+| Android Login & Guest Access | Mobile Engine Dashboard |
+|:---:|:---:|
+| <img width="300" alt="Android Login Screen" src="docs/screenshots/android-login.png" /> | <img width="300" alt="Android Dashboard" src="docs/screenshots/android-dashboard.png" /> |
+| **Native Document Source Picker** | **Interactive Manual Redaction Studio** |
+| <img width="300" alt="Android Document Source Picker" src="docs/screenshots/android-source-picker.png" /> | <img width="300" alt="Android Manual Redaction Studio" src="docs/screenshots/android-manual-redaction.png" /> |
+| **Document Studio & Policy Modes** | **Sanitized Redaction Result** |
+| <img width="300" alt="Android Document Studio" src="docs/screenshots/android-document-studio.png" /> | <img width="300" alt="Android Redaction Result" src="docs/screenshots/android-result.png" /> |
 
 ---
 

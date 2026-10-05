@@ -125,6 +125,9 @@ flutter build apk --release --dart-define=API_BASE_URL=http://192.168.1.100:5000
 ```
 The compiled APK will be generated at `PII/build/app/outputs/flutter-apk/app-release.apk`.
 
+> [!TIP]
+> Pre-compiled Android binaries for direct installation are available on the [GitHub Releases v1.0.0](https://github.com/Paulson-2004/Secure_PII_Redaction_System/releases/tag/v1.0.0) page.
+
 ---
 
 ## 4. Local Service Endpoints
