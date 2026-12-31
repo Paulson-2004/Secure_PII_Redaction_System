@@ -7,7 +7,7 @@
 [![Flutter: 3.x](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Flask: 3.x](https://img.shields.io/badge/Flask-Backend-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![Database: MySQL | PostgreSQL | SQLite](https://img.shields.io/badge/Database-MySQL%20%7C%20Postgres%20%7C%20SQLite-4479A1?logo=postgresql&logoColor=white)](docs/ARCHITECTURE.md)
-[![Deployed on Vercel](https://img.shields.io/badge/Vercel-Frontend-black?logo=vercel&logoColor=white)](https://privlock-ai.vercel.app)
+[![Deployed on Vercel](https://img.shields.io/badge/Vercel-Frontend-black?logo=vercel&logoColor=white)](https://privlock.paulsonj.me)
 [![Deployed on Render](https://img.shields.io/badge/Render-Backend-46E3B7?logo=render&logoColor=white)](https://secure-pii-redaction-system.onrender.com)
 
 **PrivLock** is an enterprise-grade, privacy-first system designed to detect and redact Personally Identifiable Information (PII) from scanned documents, multi-page PDFs, and plain text. Combining a high-performance single-pass AI pipeline, interactive manual redaction studio, guest evaluation mode, and an authoritative regulatory policy decision engine, PrivLock ensures automated compliance while strictly safeguarding confidential data.
@@ -18,7 +18,7 @@
 
 | Service | Platform | Live URL | Description |
 |---|---|---|---|
-| **Web Application** | Vercel Edge CDN | [https://privlock-ai.vercel.app](https://privlock-ai.vercel.app) | Responsive Flutter Material 3 Web SPA |
+| **Web Application** | Vercel Edge CDN | [https://privlock.paulsonj.me](https://privlock.paulsonj.me) (alternate: [privlock-ai.vercel.app](https://privlock-ai.vercel.app)) | Responsive Flutter Material 3 Web SPA |
 | **REST API Server** | Render Web Service | [https://secure-pii-redaction-system.onrender.com](https://secure-pii-redaction-system.onrender.com) | Python Flask API + AI Redaction Pipeline |
 | **Health Diagnostic** | Render Web Service | [`/api/health`](https://secure-pii-redaction-system.onrender.com/api/health) | Live system status & AI engine readiness |
 | **Android APK** | GitHub Release | [GitHub Releases (v1.0.0)](https://github.com/Paulson-2004/Secure_PII_Redaction_System/releases/tag/v1.0.0) | Standalone Android client package |

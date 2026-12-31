@@ -40,7 +40,7 @@ flowchart TD
 
 | Component | Provider | Production URL | Role |
 |---|---|---|---|
-| **Frontend** | Vercel Edge CDN | `https://privlock-ai.vercel.app` | Static Flutter Web Single-Page Application |
+| **Frontend** | Vercel Edge CDN | `https://privlock.paulsonj.me` (alternate: `https://privlock-ai.vercel.app`, no redirect) | Static Flutter Web Single-Page Application |
 | **Backend API** | Render Web Service | `https://secure-pii-redaction-system.onrender.com` | Flask REST API + AI Redaction Pipeline |
 | **Database** | Neon Serverless | Configured via `DATABASE_URL` | Persistent PostgreSQL user accounts & audit logs |
 
@@ -86,7 +86,7 @@ FLASK_ENV=production
 SECRET_KEY=<generate-a-secure-random-64-character-hex-string>
 
 # CORS & Frontend Origins
-CORS_ALLOWED_ORIGINS=https://privlock-ai.vercel.app,http://localhost:*
+CORS_ALLOWED_ORIGINS=https://privlock-ai.vercel.app,https://privlock.paulsonj.me,http://localhost:*
 FRONTEND_URL=https://privlock-ai.vercel.app
 
 # Optional Local Fallback (if PostgreSQL is not used)
@@ -206,6 +206,18 @@ PrivLock includes [`vercel.json`](../vercel.json) at the root and [`PII/vercel.j
   ]
 }
 ```
+
+### Custom Domain
+
+`https://privlock.paulsonj.me` is a second address of the same Vercel project. `https://privlock-ai.vercel.app` stays online and does not redirect.
+
+- **Cloudflare DNS**: one `CNAME` record `privlock`, "DNS only", with the target that Vercel shows for the project. Vercel issues the certificate.
+- **Render**: `CORS_ALLOWED_ORIGINS` lists both origins, separated by a comma. Choose *Save and deploy*, which reuses the existing build.
+- **Sessions**: the login token is kept in the storage of the browser, so each address has its own session.
+- **To undo**: first deploy the `vercel.app` address in `PII/web/index.html` (canonical link and `og:url`) and the README. Then remove the DNS record, the domain in the Vercel project and the second origin.
+
+> [!NOTE]
+> The Render service has no root directory, so every push to `main` rebuilds the API. For a change that does not touch the backend, start the commit message with `[skip render]`.
 
 ---
 
