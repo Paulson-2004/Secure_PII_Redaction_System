@@ -212,7 +212,7 @@ PrivLock includes [`vercel.json`](../vercel.json) at the root and [`PII/vercel.j
 `https://privlock.paulsonj.me` is a second address of the same Vercel project. `https://privlock-ai.vercel.app` stays online and does not redirect.
 
 - **Cloudflare DNS**: one `CNAME` record `privlock`, "DNS only", with the target that Vercel shows for the project. Vercel issues the certificate.
-- **Render**: `CORS_ALLOWED_ORIGINS` lists both origins, separated by a comma. Choose *Save and deploy*, which reuses the existing build.
+- **Render**: `CORS_ALLOWED_ORIGINS` lists both origins, separated by a comma. Choose *Save and deploy*, which reuses the existing build. The API restarts, and because login tokens are kept in its memory, signed-in users may have to sign in again.
 - **Sessions**: the login token is kept in the storage of the browser, so each address has its own session.
 - **To undo**: first deploy the `vercel.app` address in `PII/web/index.html` (canonical link and `og:url`) and the README. Then remove the DNS record, the domain in the Vercel project and the second origin.
 
